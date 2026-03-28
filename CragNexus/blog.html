@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CragNexus — Front-End vs Back-End Explained</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green: #00e5a0;
+    --green-dark: #00b87a;
+    --navy: #1e2e4a;
+    --navy-mid: #2e3f60;
+    --text: #ffffff;
+    --muted: rgba(255,255,255,0.65);
+    --border: rgba(255,255,255,0.18);
+    --glass: rgba(30,46,74,0.6);
+  }
+
+  .footer {
+    background: var(--navy-mid);
+    padding: 60px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .footer-brand {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--green);
+  }
+
+  .footer-tagline {
+    color: var(--muted);
+    margin: 6px 0 14px;
+  }
+
+  .footer-copy {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-heading {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+
+  .footer-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--green);
+  }
+
+  .footer-text {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 600px) {
+    .footer {
+      text-align: left;
+    }
+	
+  }
+  
+</style>
+
+  <style>
+    /* ------------------------------
+       CRAGNEXUS GLOBAL STYLES
+    ------------------------------ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00e5a0;
+      --green-dark: #00b87a;
+      --green-glow: rgba(0,229,160,0.18);
+      --navy: #1e2e4a;
+      --navy-mid: #2e3f60;
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.65);
+      --border: rgba(255,255,255,0.18);
+      --glass: rgba(30,46,74,0.6);
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: radial-gradient(circle at top, #263a63 0, #141b2b 45%, #0b101a 100%);
+      color: var(--text);
+      overflow-x: hidden;
+      padding-bottom: 4rem;
+    }
+
+    .bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(0,229,160,0.18) 0, transparent 55%),
+        radial-gradient(circle at 90% 20%, rgba(0,229,160,0.12) 0, transparent 55%);
+      opacity: 0.9;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* ------------------------------
+       HEADER
+    ------------------------------ */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--green); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: var(--green);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ------------------------------
+       HERO
+    ------------------------------ */
+    .blog-hero {
+      background: linear-gradient(135deg, rgba(0,229,160,0.12), rgba(30,46,74,0.9));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-hero::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(0,229,160,0.18) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(0,229,160,0.12) 0, transparent 55%);
+      opacity: 0.6;
+    }
+
+    .blog-hero-inner { position: relative; z-index: 1; }
+
+    .blog-kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .blog-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 3vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .blog-title span { color: var(--green); }
+
+    .blog-subtitle {
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ------------------------------
+       BLOG CONTENT
+    ------------------------------ */
+    .blog-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      padding: 2.5rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+    }
+
+    .blog-section { margin-bottom: 2.5rem; }
+
+    .blog-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .blog-section h2::after {
+      content: "";
+      display: block;
+      width: 50px;
+      height: 3px;
+      background: var(--green);
+      margin-top: 0.4rem;
+      border-radius: 999px;
+    }
+
+    .blog-section p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .visual-card {
+      border: 1px dashed rgba(255,255,255,0.25);
+      background: rgba(0,229,160,0.05);
+      padding: 1rem;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+    }
+
+    .callout {
+      border-left: 3px solid var(--green);
+      background: rgba(0,229,160,0.06);
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 0.5rem;
+    }
+
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .flow-pill {
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      background: rgba(10,15,25,0.85);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.85rem;
+    }
+
+    .flow-arrow {
+      font-size: 1rem;
+      opacity: 0.7;
+      align-self: center;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .two-col-card {
+      background: rgba(10,15,25,0.9);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 1.2rem;
+      transition: 0.2s ease-out;
+    }
+
+    .two-col-card:hover {
+      border-color: var(--green);
+      box-shadow: 0 0 24px rgba(0,229,160,0.25);
+      transform: translateY(-2px);
+    }
+
+    .two-col-card h3 {
+      font-family: 'Syne', sans-serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .two-col-card ul {
+      list-style: none;
+      padding-left: 0;
+      color: var(--muted);
+    }
+
+    .two-col-card li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .bullet-dot {
+      width: 6px;
+      height: 6px;
+      background: rgba(255,255,255,0.55);
+      border-radius: 50%;
+      margin-top: 0.4rem;
+    }
+
+    .blog-conclusion {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .cta-btn {
+      margin-top: 1.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: #020509;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,229,160,0.35);
+      transition: 0.2s ease-out;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0,229,160,0.45);
+    }
+
+    /* ------------------------------
+       FOOTER
+    ------------------------------ */
+    .site-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+	.btn-pill {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;      /* Creates the pill shape */
+  border-radius: 9999px;       /* The magic pill shape */
+  background-color: #0077cc;   /* Your brand color */
+  color: #fff;                 /* Text color */
+  font-weight: 600;
+  text-decoration: none;       /* Remove underline */
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.btn-pill:hover {
+  background-color: #005fa3;   /* Slightly darker on hover */
+  transform: translateY(-2px); /* Subtle lift */
+}
+
+.btn-pill:active {
+  transform: translateY(0);    /* Tap feedback */
+}
+  </style>
+</head>
+
+<body>
+  <div class="bg-wrap"></div>
+
+  <div class="page-shell">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="logo">Crag<span>Nexus</span></div>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
+        <a href="general_contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="blog-hero">
+      <div class="blog-hero-inner">
+        <div class="blog-kicker">CRAG NEXUS • SOFTWARE DESIGN</div>
+        <h1 class="blog-title">Front‑End vs <span>Back‑End</span>: A Simple Guide for Non‑Technical Teams</h1>
+        <p class="blog-subtitle">
+          A friendly explanation of the two sides of software — written for customers, founders, and teams who want clarity without the jargon.
+        </p>
+      </div>
+    </section>
+
+    <!-- BLOG CONTENT -->
+    <main class="blog-shell">
+      <article class="blog-card">
+
+        <!-- FRONT-END -->
+        <section class="blog-section">
+          <h2>What Is the Front‑End?</h2>
+
+          <div class="visual-card">
+            <p><strong>Visual example:</strong> A clean login screen with two fields and a glowing “Sign In” button. Everything the user sees is front‑end.</p>
+          </div>
+
+          <p>
+            The front‑end is the part of your software that people interact with directly. It includes the buttons, menus, colors, layout, and animations that shape the user experience.
+          </p>
+
+          <p>
+            If your product were a car, the front‑end would be the dashboard, steering wheel, and seats — everything the driver touches.
+          </p>
+
+          <div class="callout">
+            <p>When you tap “Add to Cart” and the button animates, that’s front‑end work.</p>
+          </div>
+        </section>
+
+        <!-- BACK-END -->
+        <section class="blog-section">
+          <h2>What Is the Back‑End?</h2>
+
+          <div class="visual-card">
+            <p><strong>Visual example:</strong> A simple diagram showing your app connected to a server and database.</p>
+          </div>
+
+          <p>
+            The back‑end is everything happening behind the scenes — the engine that powers your product. It includes servers, databases, APIs, and the logic that makes features work.
+          </p>
+
+          <p>
+            If your product were a car, the back‑end would be the engine under the hood. You don’t see it, but without it, nothing moves.
+          </p>
+
+          <div class="callout">
+            <p>When you tap “Add to Cart,” the back‑end checks inventory, saves your cart, and sends updated info back to the front‑end.</p>
+          </div>
+        </section>
+
+        <!-- HOW THEY WORK TOGETHER -->
+        <section class="blog-section">
+          <h2>How Front‑End and Back‑End Work Together</h2>
+
+          <p>
+            Every time a user interacts with your product, the front‑end and back‑end have a quick conversation to make something happen.
+          </p>
+
+          <div class="flow-row">
+            <div class="flow-pill">User taps “Sign Up”</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-pill">Front‑end collects info</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-pill">Back‑end stores & verifies</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-pill">Front‑end shows “Welcome!”</div>
+          </div>
+        </section>
+
+        <!-- WHY IT MATTERS -->
+        <section class="blog-section">
+          <h2>Why This Matters for Your Project</h2>
+
+          <p>
+            Understanding the difference helps you make better decisions, estimate timelines, and communicate clearly with your development team.
+          </p>
+
+          <div class="two-col">
+            <div class="two-col-card">
+              <h3>Front‑End Decisions</h3>
+              <ul>
+                <li><span class="bullet-dot"></span>Look & feel</li>
+                <li><span class="bullet-dot"></span>Ease of use</li>
+                <li><span class="bullet-dot"></span>Accessibility</li>
+                <li><span class="bullet-dot"></span>Brand expression</li>
+              </ul>
+            </div>
+
+            <div class="two-col-card">
+              <h3>Back‑End Decisions</h3>
+              <ul>
+                <li><span class="bullet-dot"></span>Speed</li>
+                <li><span class="bullet-dot"></span>Security</li>
+                <li><span class="bullet-dot"></span>Integrations</li>
+                <li><span class="bullet-dot"></span>Scalability</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section class="blog-conclusion">
+          <p class="blog-conclusion-strong">Great software needs both sides working in harmony.</p>
+          <p>The front‑end shapes the experience. The back‑end powers the reliability.</p>
+
+          <button class="cta-btn">Let’s talk about your project →</button>
+        </section>
+
+      </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" id="contact">
+      <span>© CragNexus — Software Design</span>
+      <span>Let’s build something exceptional.</span>
+    </footer>
+
+  </div>
+  <footer class="footer">
+  <div class="footer-inner">
+
+    <!-- Brand -->
+    <div class="footer-col">
+      <h3 class="footer-brand">CgarNexus</h3>
+      <p class="footer-tagline">Where clarity meets creativity.</p>
+      <p class="footer-copy">© CgarNexus — Software Design</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Explore</h4>
+      <ul class="footer-links">
+        <li><a href="contact.html">Start a Project</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="general_contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Legal -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Legal</h4>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+   
+   
+
+  </div>
+
+  <a href="index.html" class="footer-logo">
+    <img src="Images/LogoRet.jpg" alt="Return to main site">
+  </a>
+</footer>
+</body>
+</html>

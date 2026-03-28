@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CragNexus — Start a Project</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00e5a0;
+      --green-dark: #00b87a;
+      --green-glow: rgba(0,229,160,0.18);
+      --navy: #1e2e4a;
+      --navy-mid: #2e3f60;
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.65);
+      --border: rgba(255,255,255,0.18);
+      --glass: rgba(30,46,74,0.6);
+    }
+
+    body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  padding: 3rem 1.5rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  max-width: 900px;
+  width: 100%;
+  background: var(--navy-mid);
+  padding: 3rem 2rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 40px var(--green-glow);
+}
+
+.footer {
+  width: 100%;
+}
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: var(--navy-mid);
+      padding: 3rem 2rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 40px var(--green-glow);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    form {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--green);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 1rem 1.5rem;
+      background: var(--green);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: var(--green-dark);
+    }
+	.footer {
+  background: rgba(10,15,26,0.85);
+  border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem 2rem;
+  margin-top: 3rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.footer-col { min-width: 160px; }
+
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.footer-tagline {
+  color: var(--green);
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-copy {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.footer-heading {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.15s;
+}
+
+.footer-links a:hover { color: var(--green); }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Start a Project</h1>
+    <p>
+      Ready to bring your idea to life? Tell us a bit about your project and we’ll get back to you soon.
+      At CragNexus, we believe great software starts with a great conversation.
+    </p>
+
+    <form action="#" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <input type="text" name="company" placeholder="Company (optional)" />
+      <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+  
+ <footer class="footer">
+  <div class="footer-inner">
+
+    <!-- Brand -->
+    <div class="footer-col">
+      <h3 class="footer-brand">CragNexus</h3>
+      <p class="footer-tagline">Where clarity meets creativity.</p>
+      <p class="footer-copy">© CragNexus — Software Design</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Explore</h4>
+      <ul class="footer-links">
+        <li><a href="contact.html">Start a Project</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="general_contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Legal -->
+    <div class="footer-col">
+      <h4 class="footer-heading">Legal</h4>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <a href="index.html" class="footer-logo">
+    <img src="Images/LogoRet.jpg" alt="Return to main site">
+  </a>
+</footer>
+</body>
+</html>

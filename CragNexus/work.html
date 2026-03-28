@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Work | CragNexus</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --green: #00e5a0;
+      --green-dark: #00b87a;
+      --green-glow: rgba(0,229,160,0.18);
+      --navy: #1e2e4a;
+      --navy-mid: #2e3f60;
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.65);
+      --border: rgba(255,255,255,0.18);
+      --glass: rgba(30,46,74,0.6);
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.7;
+    }
+
+    .content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .work-title {
+      color: var(--green);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-subtitle {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .work-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .work-card {
+      background: rgba(255,255,255,0.05);
+      padding: 1.5rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .work-card:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--green);
+      transform: translateY(-4px);
+    }
+
+    .work-thumb {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      opacity: 0.95;
+      transition: opacity 0.2s ease;
+    }
+
+    .work-card:hover .work-thumb {
+      opacity: 1;
+    }
+
+    .work-card h3 {
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .work-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .footer {
+      background: rgba(10,15,26,0.85);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .footer-col { min-width: 160px; }
+
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-tagline {
+      color: var(--green);
+      font-size: 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-heading {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--green); }
+
+    .footer-logo img {
+      display: block;
+      margin: 2rem auto 0;
+      width: 200px;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-logo img:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="content">
+  <h2 class="work-title">Our Current Work</h2>
+  <p class="work-subtitle">A selection of recent projects.</p>
+ landscapes
+  <div class="work-grid">
+
+    <!-- PB2_2 -->
+	
+    <a href="Project2b/PB2_2/index.html" class="work-card">
+      <img src="Images/erin-thumb.png" alt="Erin Amanda Schulz & Landscapes" class="work-thumb">
+      <h3>Erin Amanda Schulz & Landscapes</h3>
+      <p>
+        A website showcasing the work of landscape architect Erin Amanda Schulz.  
+        Her design philosophy centers on using native plants to create environmentally sustainable, eco‑friendly landscapes.
+      </p>
+    </a>
+
+    <!-- PB2_3 -->
+   <a href="Project2b/PB2_3/index.html" class="work-card">
+      <img src="Images/pages-thumb.png" alt="Pages & Projects" class="work-thumb">
+      <h3>Pages & Projects</h3>
+      <p>
+        An interactive communication hub for a homeschool‑based youth book club,  
+        supporting book discussions, creative projects, and community engagement.
+      </p>
+    </a>
+
+    <!-- PB2_0 -->
+	<a href="Project2b/PB2_0/weblight/index.html" class="work-card">
+      <img src="Images/wu-thumb.png" alt="Wu’s Tai Chi Chuan Academy Detroit" class="work-thumb">
+      <h3>Wu’s Tai Chi Chuan Academy Detroit</h3>
+      <p>
+        A regional communication hub connecting local, national, and international Wu Tai Chi schools.  
+        Includes class offerings, location details, registration, and ongoing events.
+      </p>
+    </a>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+
+    <div class="footer-col">
+      <h3 class="footer-brand">CragNexus</h3>
+      <p class="footer-tagline">Where clarity meets creativity.</p>
+      <p class="footer-copy">© CragNexus — Software Design</p>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Explore</h4>
+      <ul class="footer-links">
+        <li><a href="contact.html">Start a Project</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="general_contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4 class="footer-heading">Legal</h4>
+      <ul class="footer-links">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <a href="index.html" class="footer-logo">
+    <img src="Images/LogoRet.png" alt="Return to main site">
+  </a>
+</footer>
+
+</body>
+</html>
